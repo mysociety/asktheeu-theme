@@ -1,14 +1,21 @@
 <div id="user_locale_switcher" class="locale-list">
-  <% if @locales[:available].any? %>
-    <ul class="available-languages">
-      <li class="available-languages__item">
-        <span class="current-locale"><%= locale_name(@locales[:current]) %></span>
-      </li>
-      <% @locales[:available].sort.each do |locale| %>
+  <% if switchable_locales.any? %>
+    <%= form_tag locale_path, method: :put, class: 'available-languages-form' do %>
+      <%= hidden_field_tag :return_to, request.fullpath, id: nil %>
+
+      <ul class="available-languages">
         <li class="available-languages__item">
-          <%= link_to locale_name(locale).titlecase, current_path_with_locale(locale) %>
+          <span class="current-locale"><%= locale_name(current_locale) %></span>
         </li>
-      <% end %>
-    </ul>
+        <% switchable_locales.sort.each do |locale| %>
+          <li class="available-languages__item">
+            <%= button_tag locale_name(locale).titlecase,
+                           name: :locale,
+                           value: locale,
+                           class: 'available-languages__option' %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
   <% end %>
 </div>

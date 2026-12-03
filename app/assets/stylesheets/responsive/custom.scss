@@ -339,18 +339,28 @@ a.link_button_green_large {
     padding: 0;
   }
 
-  a, span {
+  a, span, .available-languages__option {
     display: block;
     padding: 0.5em 1em;
+  }
+
+  .available-languages__option {
+    color: $link-color;
+    text-decoration: none;
+    &:hover,
+    &:active,
+    &:focus {
+      color: darken($link-color, 10%);
+    }
   }
 
   @include respond-min( $main_menu-mobile_menu_cutoff ){
     padding-right: 1.5%; // same as grid column padding
     padding-top: 0.5em; // move it away from the top of the header
 
-    a { font-weight: bold; }
+    a, .available-languages__option { font-weight: bold; }
 
-    a, span {
+    a, span, .available-languages__option {
       padding: 0.5em 0.4em;
     }
 
